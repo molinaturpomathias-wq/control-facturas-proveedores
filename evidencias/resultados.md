@@ -1,6 +1,6 @@
 # Resultados del ensayo
 
-22/12/2026 20:54:30 (Lima). PHP 8.4.28. Motor 11.8.9-MariaDB-0+deb13u1 from Debian. Commit común a todas las filas — 9be2fbf.
+22/12/2026 20:58:16 (Lima). PHP 8.4.25. Motor 8.4.3. Commit común a todas las filas — 9be2fbf.
 
 | Caso | Consulta final | Respuesta comprobada |
 |---|---|---|
@@ -12,5 +12,5 @@
 | P05 | En revisión v1 · S/ 0 · cupos 20 y 10 · movimientos 1 | Sur recibió 403 en detalle, POST y CSV ajeno. Su CSV no incluye F8. |
 | P06a | En revisión v1 · S/ 0 · cupos 20 y 10 · movimientos 1 | HTTP 500 al escribir azúcar. Sin clave ni cambios parciales. |
 | P06b | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | Misma clave tras retirar el fallo. HTTP 303. |
-| P08 | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | contador HTTP 303, contador2 HTTP 409. Resumen y CSV iguales a P01 salvo hora. |
+| P08 | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | contador HTTP 409, contador2 HTTP 303. Resumen y CSV iguales a P01 salvo hora. |
 | Individual | Habilitada v2 · S/ 2600 · cupos 0 y 0 · movimientos 2 | REC-02 sumó cinco aceptados. La orden siguió en 30. |
