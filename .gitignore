@@ -3,3 +3,4 @@
 *.zip
 respaldo*.sql
 /historial.bundle
+/salida/

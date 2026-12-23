@@ -15,3 +15,7 @@ La guía pide documentar cada caso. La numeración de las imágenes sirve para o
 | 15 | En la misma terminal muestra P08, la predicción, el resultado individual y el mensaje de pruebas completas. |
 
 Si faltan imágenes, el informe evidencias/resultados.md contiene el resultado de las pruebas automáticas. Se puede abrir con Ctrl + Mayús + V en Visual Studio Code. Guarda las capturas antes de comprimir la entrega. Los tres diagramas ya están en diagramas y no requieren captura.
+
+## Preparar la entrega
+
+Con el ZIP original, guarda las capturas en evidencias y ejecuta `php empaquetar.php`. Se recuperan los commits incluidos y se agregan las evidencias locales. El archivo de salida no incluye las credenciales ni vendor. El enlace al repositorio se entrega por separado.
