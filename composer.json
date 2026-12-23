@@ -1,0 +1,6 @@
+{
+  "name": "mathias/facturas07",
+  "description": "Control de facturas para dos sedes de una panadería",
+  "require": {"php": ">=8.2", "ext-pdo_mysql": "*", "ext-mysqli": "*"},
+  "autoload": {"psr-4": {"Panaderia\\": "src/"}}
+}

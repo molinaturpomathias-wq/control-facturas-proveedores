@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050"><defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#286459"/></marker></defs><rect width="1200" height="1050" fill="#fafaf5"/>
+<text x="600" y="40" fill="#183e37" text-anchor="middle" font-size="25" font-family="DejaVu Sans,Arial,sans-serif">02   /   Secuencia de validación de F8</text>
+<rect x="17" y="66" width="196" height="44" rx="9" fill="#17493e"/><path d="M115 110V1020" stroke="#88a89f" stroke-dasharray="5 4"/>
+<text x="115" y="94" fill="white" text-anchor="middle" font-size="17" font-family="DejaVu Sans,Arial,sans-serif">Navegador</text>
+<rect x="257" y="66" width="196" height="44" rx="9" fill="#17493e"/><path d="M355 110V1020" stroke="#88a89f" stroke-dasharray="5 4"/>
+<text x="355" y="94" fill="white" text-anchor="middle" font-size="17" font-family="DejaVu Sans,Arial,sans-serif">Controlador</text>
+<rect x="502" y="66" width="196" height="44" rx="9" fill="#17493e"/><path d="M600 110V1020" stroke="#88a89f" stroke-dasharray="5 4"/>
+<text x="600" y="94" fill="white" text-anchor="middle" font-size="17" font-family="DejaVu Sans,Arial,sans-serif">ServicioFactura</text>
+<rect x="747" y="66" width="196" height="44" rx="9" fill="#17493e"/><path d="M845 110V1020" stroke="#88a89f" stroke-dasharray="5 4"/>
+<text x="845" y="94" fill="white" text-anchor="middle" font-size="17" font-family="DejaVu Sans,Arial,sans-serif">Repositorio PDO</text>
+<rect x="987" y="66" width="196" height="44" rx="9" fill="#17493e"/><path d="M1085 110V1020" stroke="#88a89f" stroke-dasharray="5 4"/>
+<text x="1085" y="94" fill="white" text-anchor="middle" font-size="17" font-family="DejaVu Sans,Arial,sans-serif">MySQL</text>
+<text x="235.0" y="137" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">POST · clave y versión</text>
+<path d="M115 145H355" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="477.5" y="184" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Cuenta y formulario</text>
+<path d="M355 192H600" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="842.5" y="231" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">BEGIN · transacción PDO</text>
+<path d="M600 239H1085" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="722.5" y="278" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Leer y bloquear</text>
+<path d="M600 286H845" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="965.0" y="325" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Cuenta + F8 FOR UPDATE</text>
+<path d="M845 333H1085" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="842.5" y="372" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Sede, rol, autor, estado y versión</text>
+<path d="M1085 380H600" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="32" y="403" width="1136" height="36" rx="6" fill="#fae7cb"/>
+<text x="600" y="427" fill="#183e37" text-anchor="middle" font-size="15" font-family="DejaVu Sans,Arial,sans-serif">Sin permiso → ROLLBACK y 403. Cada salida de error termina la operación.</text>
+<text x="722.5" y="466" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Consultar clave</text>
+<path d="M600 474H845" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="722.5" y="513" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Resultado y huella</text>
+<path d="M845 521H600" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="32" y="544" width="1136" height="36" rx="6" fill="#fae7cb"/>
+<text x="600" y="568" fill="#183e37" text-anchor="middle" font-size="15" font-family="DejaVu Sans,Arial,sans-serif">Misma petición confirmada → liberar bloqueo y devolver F8. Clave con cambios → ROLLBACK y 409.</text>
+<rect x="32" y="591" width="1136" height="36" rx="6" fill="#fae7cb"/>
+<text x="600" y="615" fill="#183e37" text-anchor="middle" font-size="15" font-family="DejaVu Sans,Arial,sans-serif">Versión antigua o estado incompatible → ROLLBACK y 409.</text>
+<text x="842.5" y="654" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Bloquear compras y detalle. Recalcular cupos y precios.</text>
+<path d="M600 662H1085" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="32" y="685" width="1136" height="36" rx="6" fill="#fae7cb"/>
+<text x="600" y="709" fill="#183e37" text-anchor="middle" font-size="15" font-family="DejaVu Sans,Arial,sans-serif">Conforme → consumir cupos. Con diferencias → observar toda la factura sin descontar.</text>
+<text x="842.5" y="748" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Guardar versión, estado, causas, importe, clave y huella</text>
+<path d="M600 756H1085" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="32" y="779" width="1136" height="36" rx="6" fill="#fae7cb"/>
+<text x="600" y="803" fill="#183e37" text-anchor="middle" font-size="15" font-family="DejaVu Sans,Arial,sans-serif">Si falla una escritura → ROLLBACK y 500. La clave sigue disponible.</text>
+<text x="842.5" y="842" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">COMMIT</text>
+<path d="M600 850H1085" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="477.5" y="889" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">Identificador de F8</text>
+<path d="M600 897H355" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="235.0" y="936" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">303 · ir al expediente</text>
+<path d="M355 944H115" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="235.0" y="983" fill="#183e37" text-anchor="middle" font-size="14" font-family="DejaVu Sans,Arial,sans-serif">GET · ver resultado</text>
+<path d="M115 991H355" stroke="#286459" stroke-width="1.6" marker-end="url(#m)"/>
+</svg>

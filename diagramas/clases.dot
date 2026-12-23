@@ -1,0 +1,16 @@
+digraph clases {
+graph [pad=.35 nodesep=.4 ranksep=.58 bgcolor="#fafaf5" label="03   /   Clases y relaciones de la aplicación" fontsize=21 fontcolor="#174139" labelloc=t fontname="DejaVu Sans Bold"]
+node [shape=record style="rounded,filled" color="#60988b" fillcolor=white fontname="DejaVu Sans" fontsize=12 margin=".18,.12"]
+edge [color="#476c64" fontname="DejaVu Sans" fontsize=10]
+ctrl[label="{Controlador · public/index.php|sesión, GET, POST, CSRF\lresumen HTML y CSV\l}" fillcolor="#d9eee3"]
+srv[label="{ServicioFactura|procesar(cuenta, datos)\lregistrar(cuenta, datos)\l}" fillcolor="#d9eee3"]
+repo[label="{Repositorio|db · PDO\lconsulta(sql, valores)\lcompras(sede, bloquear)\l}" fillcolor="#d9eee3"]
+cu[label="{Cuenta|id, usuario, clave\lrol, sede\l}"]
+fa[label="{Factura|id, sede, autor, estado\lproveedor, folio, versión\lUNIQUE(proveedor, folio)\l}"]
+det[label="{Detalle|factura, versión, compra\lcantidad, precio en céntimos\lPK(factura, versión, compra)\l}"]
+lin[label="{Línea de compra|id, sede, proveedor, producto\lpedido, aceptado, habilitado\lprecio pactado\l}"]
+mov[label="{Movimiento y confirmación|factura, cuenta, versión, fecha\lacción, nota, importe, huella\lUNIQUE(clave)\lUNIQUE(factura, versión)\l}" fillcolor="#fbe6cb"]
+res[label="{Procedimiento resumen|sede, inicio, fin\luna consulta para dos formatos\l}"]
+ctrl->srv->repo;ctrl->repo;repo->res;repo->fa[style=dashed label="consulta"]
+cu->fa[label="1  autor de  0..*"];fa->det[label="1  contiene  1..*"];lin->det[label="1  origina  0..*"];cu->mov[label="1  realiza  0..*"];fa->mov[label="1  registra  1..*"]
+}
