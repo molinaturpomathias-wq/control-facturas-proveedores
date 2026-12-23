@@ -1,16 +1,39 @@
-# Resultados del ensayo
+## Evidencias de las pruebas realizadas
 
-22/12/2026 20:58:16 (Lima). PHP 8.4.25. Motor 8.4.3. Commit común a todas las filas — 9be2fbf.
+### Imagen 1 – Validación de la factura F8
 
-| Caso | Consulta final | Respuesta comprobada |
-|---|---|---|
-| P01 | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | F8 habilitada. HTML y CSV coinciden. |
-| P04 | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | HTTP 409. Una sola F8 del mismo proveedor. |
-| P07 | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | Misma clave y contenido recuperan F8. Cambio de contenido devuelve 409. |
-| P02 | Observada v2 · S/ 2280 · cupos 20 y 10 · movimientos 2 | Harina: solo quedan 20 sacos. |
-| P03 | Observada v2 · S/ 2200 · cupos 20 y 10 · movimientos 2 | Harina: el precio difiere del pactado. Azúcar: el precio difiere del pactado. |
-| P05 | En revisión v1 · S/ 0 · cupos 20 y 10 · movimientos 1 | Sur recibió 403 en detalle, POST y CSV ajeno. Su CSV no incluye F8. |
-| P06a | En revisión v1 · S/ 0 · cupos 20 y 10 · movimientos 1 | HTTP 500 al escribir azúcar. Sin clave ni cambios parciales. |
-| P06b | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | Misma clave tras retirar el fallo. HTTP 303. |
-| P08 | Habilitada v2 · S/ 2200 · cupos 0 y 0 · movimientos 2 | contador HTTP 409, contador2 HTTP 303. Resumen y CSV iguales a P01 salvo hora. |
-| Individual | Habilitada v2 · S/ 2600 · cupos 0 y 0 · movimientos 2 | REC-02 sumó cinco aceptados. La orden siguió en 30. |
+Se validó la factura F8 por un importe de S/ 2,200.00, correspondiente a 20 sacos de harina y 10 de azúcar. Como las cantidades y los precios eran correctos, la factura pasó al estado Habilitada.
+
+### Imagen 2 – Registro de una factura duplicada
+
+Se intentó registrar nuevamente la factura F8 del mismo proveedor. El sistema mostró un aviso 409 indicando que el folio ya existía, evitando que se registrara por segunda vez.
+
+### Imagen 3 – Verificación en la base de datos
+
+Mediante una consulta en MySQL se comprobó que solamente existía un registro de la factura F8 correspondiente al proveedor Molino del Valle.
+
+### Imagen 4 – Reintento de confirmación
+
+Se realizó nuevamente la confirmación utilizando la misma clave. El sistema recuperó el resultado anterior. Al modificar el contenido se obtuvo el error 409 y se mantuvieron los dos movimientos registrados.
+
+### Imagen 5 – Consulta y descarga del reporte
+
+Se consultó el resumen de la sede y se descargó el reporte en formato CSV. El importe habilitado fue de S/ 2,200.00 y el importe observado fue de S/ 0.00.
+
+### Imagen 6 – Exceso de cantidad de harina
+
+Se intentó validar una factura con 21 sacos de harina cuando solamente quedaban 20 disponibles. La factura quedó observada y se conservaron las cantidades disponibles de ambos productos.
+
+### Imagen 7 – Diferencias en los precios
+
+Se modificaron los precios de la harina y el azúcar manteniendo el mismo importe total. El sistema detectó ambas diferencias y registró los motivos en el historial.
+
+### Imagen 8 – Restricción de acceso entre sedes
+
+Se ingresó con la cuenta del contador de la sede Sur y se intentó consultar una factura de la sede Centro. El sistema mostró el aviso 403 e impidió el acceso a la información.
+
+### Imagen 9 – Resultados generales de las pruebas
+
+Se ejecutaron las ocho pruebas utilizando PHP y MySQL. Se comprobó la recuperación ante errores, el control de registros duplicados y la confirmación simultánea desde dos sesiones.
+
+En la variación individual se registró la recepción de los cinco sacos restantes de harina. Esto permitió habilitar una factura de 25 sacos de harina y 10 de azúcar por un importe de S/ 2,600.00, coincidiendo con el resultado previsto.

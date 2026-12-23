@@ -1,20 +1,36 @@
-# La Espiga · Control de facturas de proveedores
+# Control de facturas de proveedores – La Espiga
 
-Mathias Miguel Molina Turpo  
-IESTP Benjamín Franklin · Taller de Programación Web · Actividad 06 · Caso 07
+**Estudiante:** Mathias Miguel Molina Turpo  
+**Curso:** Taller de Programación Web  
+**Actividad 06 – Caso 07**
 
-Para empezar en Laragon, abre la carpeta FacturasFinal en la terminal y ejecuta `php iniciar.php`.
+## Descripción
 
-## ¿Por qué se aceptan solo 20 sacos?
+El sistema permite controlar las facturas de los proveedores de una cadena de panaderías, verificando que las cantidades y los precios coincidan con los productos pedidos y recibidos.
 
-De los 30 sacos de harina pedidos, la panadería aceptó 25 y ya había habilitado 5. Por eso la factura F8 puede incluir 20 sacos de harina y 10 de azúcar. El total correcto es S/ 2 200. Si se facturan 21 sacos de harina, se observa la factura completa y ambos cupos se conservan.
+## Funciones principales
 
-El digitador envía la solicitud y puede corregirla después de una devolución. El contador revisa la compra y el historial. Auditoría consulta el resumen de su sede y descarga los mismos resultados en CSV. El sistema trabaja con PHP, PDO y MySQL. Los precios se guardan en céntimos.
+- Registro y validación de facturas.
+- Devolución de solicitudes para su corrección.
+- Control de acceso por usuario y sede.
+- Consulta del historial de movimientos.
+- Generación de reportes en formato CSV.
+- Control de facturas duplicadas.
 
-- [Instalación, cuentas y prueba desde el navegador](LEEME.md)
-- [Procedimiento y resultados de las pruebas](evidencias.md)
-- [Casos de uso](diagramas/casos.svg) · [Secuencia](diagramas/secuencia.svg) · [Clases](diagramas/clases.svg)
+## Tecnologías utilizadas
 
-## Uso de IA
+- PHP 8.4.25
+- MySQL 8.4.3
+- Laragon
+- Composer
+- Visual Studio Code
 
-Me apoyé en ChatGPT para el código, las pruebas, los diagramas y la documentación. Me sugirió revisar la clave del envío antes que la versión. En P07 repetí la solicitud y recuperé F8. Al cambiar el motivo obtuve el error 409 y seguían los mismos dos movimientos. También ajusté la importación a UTF-8 para que MySQL reconociera «En revisión».
+## Diagramas
+
+- [Casos de uso](diagramas/casos.png)
+- [Diagrama de secuencia](diagramas/secuencia.png)
+- [Diagrama de clases](diagramas/clases.png)
+
+## Apoyo de IA
+
+Se utilizó ChatGPT como apoyo en el desarrollo, las pruebas y la documentación. Se verificó el control de reintentos y se ajustó la codificación UTF-8 para corregir errores en MySQL.
